@@ -1,0 +1,70 @@
+Absolutely! Here’s an explanation of FAISS and how it’s used in your code:
+
+---
+
+## What is FAISS?
+
+**FAISS** (Facebook AI Similarity Search) is an open-source library developed by Facebook AI Research. It is designed for efficient similarity search and clustering of dense vectors, which are commonly used in machine learning and information retrieval tasks.
+
+### Key Features:
+- **Fast:** Optimized for speed, even with millions of vectors.
+- **Scalable:** Can handle large datasets that don’t fit in memory.
+- **Versatile:** Supports various similarity metrics (e.g., cosine, L2).
+- **Efficient:** Uses advanced indexing structures for quick retrieval.
+
+---
+
+## Why Use FAISS in RAG/LLM Apps?
+
+When you convert text (like PDF chunks) into embeddings (numerical vector representations), you often want to:
+- **Find the most similar chunks** to a user’s query (also converted to an embedding).
+- This is called **vector similarity search**.
+
+FAISS makes this process extremely fast, even for large numbers of vectors.
+
+---
+
+## How is FAISS Used in Your Code?
+
+### 1. **Embedding the Chunks**
+Each chunk of text from the PDF is converted into a vector (embedding) using a model from Hugging Face.
+
+### 2. **Storing in FAISS**
+```python
+vectorstore = FAISS.from_texts(chunks, embedding=embeddings)
+```
+- This line creates a FAISS index from the text chunks and their embeddings.
+- The index allows for efficient similarity search.
+
+### 3. **Similarity Search**
+```python
+docs = vectorstore.similarity_search(question)
+```
+- When a user asks a question, the question is also converted into an embedding.
+- FAISS quickly finds the chunks whose embeddings are most similar to the question’s embedding.
+- These relevant chunks are then used to answer the question.
+
+---
+
+## **Summary Table**
+
+| Step                | What Happens?                                      |
+|---------------------|----------------------------------------------------|
+| Text → Embedding    | Each chunk is turned into a vector                 |
+| Store in FAISS      | Vectors are indexed for fast search                |
+| Query → Embedding   | User’s question is also turned into a vector       |
+| Similarity Search   | FAISS finds the most similar chunks to the query   |
+
+---
+
+## **Why is FAISS Important?**
+
+- **Speed:** Without FAISS, searching for similar vectors would be slow, especially as the number of chunks grows.
+- **Scalability:** FAISS can handle large datasets, making it suitable for real-world applications.
+
+---
+
+**In short:**  
+FAISS is the engine that makes it possible to quickly find the most relevant pieces of your PDF to answer user questions, by searching over vector embeddings.
+
+Let me know if you want to see a visual example or more technical details!
